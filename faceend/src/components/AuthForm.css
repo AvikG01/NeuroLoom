@@ -1,0 +1,393 @@
+/* ==========================================================================
+   NeuroLoom: Biometric Gateway (AuthForm.css)
+   ========================================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Institutional Grid Header */
+.grid-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.brand-emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--azure-600), var(--azure-500));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+}
+
+.emblem-glyph {
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--azure-600);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .brand-sub {
+  color: var(--azure-400);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav-link {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+.nav-link:hover {
+  color: var(--azure-600);
+  background: var(--azure-50);
+}
+
+[data-theme='dark'] .nav-link:hover {
+  color: var(--azure-300);
+  background: var(--bg-tertiary);
+}
+
+.nav-btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.nav-btn-secondary:hover,
+.nav-btn-secondary.active {
+  border-color: var(--azure-500);
+  color: var(--azure-600);
+  background: var(--azure-50);
+}
+
+[data-theme='dark'] .nav-btn-secondary:hover,
+[data-theme='dark'] .nav-btn-secondary.active {
+  border-color: var(--azure-400);
+  color: var(--azure-300);
+  background: var(--bg-tertiary);
+}
+
+.theme-switch {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.theme-switch:hover {
+  border-color: var(--azure-400);
+  transform: rotate(15deg);
+}
+
+/* Auth Stage */
+.auth-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.auth-card-wrapper {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.node-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.25rem;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-bottom: none;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.security-badge {
+  margin-left: auto;
+  color: var(--status-optimal);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.auth-card-glass {
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.auth-tab-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.auth-tab {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.9rem 1rem;
+  border-radius: 0;
+  transition: all 0.2s ease;
+}
+
+.auth-tab.active {
+  background: var(--bg-glass-card);
+  color: var(--azure-600);
+  box-shadow: inset 0 -2px 0 var(--azure-600);
+}
+
+[data-theme='dark'] .auth-tab.active {
+  color: var(--azure-400);
+  box-shadow: inset 0 -2px 0 var(--azure-400);
+}
+
+.auth-card-body {
+  padding: 2.25rem 2.25rem 1.5rem;
+  text-align: left;
+}
+
+.auth-card-body h2 {
+  font-size: 1.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.auth-card-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+  line-height: 1.5;
+}
+
+.auth-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.input-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  font-size: 1rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input-field-wrap input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input-field-wrap input:focus {
+  border-color: var(--azure-500);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+
+.status-banner {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  line-height: 1.4;
+}
+
+.status-banner.success {
+  background: var(--status-optimal-bg);
+  color: var(--status-optimal);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-banner.error {
+  background: var(--status-alert-bg);
+  color: var(--status-alert);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+}
+
+.status-banner.info {
+  background: var(--azure-50);
+  color: var(--azure-700);
+  border: 1px solid var(--azure-200);
+}
+
+[data-theme='dark'] .status-banner.info {
+  background: rgba(14, 165, 233, 0.15);
+  color: var(--azure-300);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+.demo-helper-box {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.helper-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.demo-fill-btn {
+  background: var(--terracotta-50);
+  color: var(--terracotta-700);
+  border: 1px solid var(--terracotta-200);
+  padding: 0.4rem 0.85rem;
+  font-size: 0.78rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+}
+
+[data-theme='dark'] .demo-fill-btn {
+  background: rgba(234, 88, 12, 0.15);
+  color: var(--terracotta-400);
+  border-color: rgba(251, 146, 60, 0.3);
+}
+
+.demo-fill-btn:hover {
+  background: var(--terracotta-100);
+  border-color: var(--terracotta-400);
+}
+
+.auth-card-footer {
+  padding: 1rem 2.25rem 1.5rem;
+  background: var(--bg-tertiary);
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.footer-note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  display: block;
+}

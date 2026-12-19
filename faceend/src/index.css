@@ -1,0 +1,303 @@
+/* ==========================================================================
+   NeuroLoom: UNESCO Mental Health Grid
+   Global Design Tokens & Base Styles
+   ========================================================================== */
+
+:root {
+  /* Color Psychology: Tranquil Azure (Peace, Stability, Parasympathetic Serenity) */
+  --azure-50: #f0f9ff;
+  --azure-100: #e0f2fe;
+  --azure-200: #bae6fd;
+  --azure-300: #7dd3fc;
+  --azure-400: #38bdf8;
+  --azure-500: #0ea5e9;
+  --azure-600: #0284c7;
+  --azure-700: #0369a1;
+  --azure-800: #075985;
+  --azure-900: #0c4a6e;
+
+  /* Color Psychology: Grounding Terracotta (Human Resilience, Earth Foundation, Somatic Warmth) */
+  --terracotta-50: #fff7ed;
+  --terracotta-100: #ffedd5;
+  --terracotta-200: #fed7aa;
+  --terracotta-300: #fdba74;
+  --terracotta-400: #fb923c;
+  --terracotta-500: #f97316;
+  --terracotta-600: #ea580c;
+  --terracotta-700: #c2410c;
+  --terracotta-800: #9a3412;
+  --terracotta-900: #7c2d12;
+
+  /* Clinical Clarity & Neutrals (Light Mode) */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --bg-glass-card: rgba(255, 255, 255, 0.92);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #e2e8f0;
+  --border-focus: #0ea5e9;
+  --border-glass: rgba(14, 165, 233, 0.18);
+
+  /* Elevation & Shadows */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 25px -5px rgba(2, 132, 199, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 40px -15px rgba(2, 132, 199, 0.12), 0 0 1px 1px rgba(14, 165, 233, 0.1);
+  --shadow-glow: 0 0 25px rgba(14, 165, 233, 0.25);
+  --shadow-terracotta: 0 10px 25px -5px rgba(234, 88, 12, 0.25);
+
+  /* Diagnostic Indicators */
+  --status-optimal: #10b981;
+  --status-moderate: #f59e0b;
+  --status-alert: #f43f5e;
+  --status-optimal-bg: #ecfdf5;
+  --status-moderate-bg: #fffbeb;
+  --status-alert-bg: #fff1f2;
+
+  /* Typography Stacks */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing & Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Grid Telemetry Line Pattern */
+  --grid-line: rgba(2, 132, 199, 0.04);
+}
+
+/* ==========================================================================
+   Circadian Mode: Dark Telemetry (Grid Obsidian)
+   ========================================================================== */
+[data-theme='dark'],
+.dark {
+  --bg-primary: #0b0f19;
+  --bg-secondary: #0f172a;
+  --bg-tertiary: #1e293b;
+  --bg-glass: rgba(15, 23, 42, 0.88);
+  --bg-glass-card: rgba(30, 41, 59, 0.82);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #0f172a;
+
+  --border-subtle: #334155;
+  --border-focus: #38bdf8;
+  --border-glass: rgba(56, 189, 248, 0.2);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(56, 189, 248, 0.15);
+  --shadow-glow: 0 0 30px rgba(56, 189, 248, 0.28);
+  --shadow-terracotta: 0 10px 30px -5px rgba(249, 115, 22, 0.35);
+
+  --status-optimal-bg: rgba(16, 185, 129, 0.12);
+  --status-moderate-bg: rgba(245, 158, 11, 0.12);
+  --status-alert-bg: rgba(244, 63, 94, 0.12);
+
+  --grid-line: rgba(56, 189, 248, 0.04);
+}
+
+/* ==========================================================================
+   Reset & Base Standards
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  background-image: 
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Global Typography Utilities
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+a {
+  color: var(--azure-600);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--azure-500);
+}
+
+/* ==========================================================================
+   Button Primitives
+   ========================================================================== */
+button {
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--azure-600), var(--azure-500));
+  color: #ffffff;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+  background: linear-gradient(135deg, var(--azure-500), var(--azure-400));
+}
+
+.btn-terracotta {
+  background: linear-gradient(135deg, var(--terracotta-700), var(--terracotta-600));
+  color: #ffffff;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-terracotta);
+}
+
+.btn-terracotta:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--terracotta-600), var(--terracotta-500));
+}
+
+.btn-secondary {
+  background: var(--bg-glass-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(12px);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--azure-50);
+  border-color: var(--azure-300);
+  color: var(--azure-700);
+}
+
+[data-theme='dark'] .btn-secondary:hover:not(:disabled) {
+  background: var(--bg-tertiary);
+  border-color: var(--azure-400);
+  color: var(--azure-300);
+}
+
+/* ==========================================================================
+   Modern Telemetry Badges & Chips
+   ========================================================================== */
+.telemetry-chip {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--azure-50);
+  color: var(--azure-800);
+  border: 1px solid var(--azure-200);
+}
+
+[data-theme='dark'] .telemetry-chip {
+  background: rgba(14, 165, 233, 0.15);
+  color: var(--azure-300);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--status-optimal);
+  box-shadow: 0 0 10px var(--status-optimal);
+  animation: pulse-node 2s infinite ease-in-out;
+}
+
+@keyframes pulse-node {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.7;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--azure-400);
+}
